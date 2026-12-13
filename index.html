@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="gate">
+  <h2>Welcome</h2>
+  <label for="visitor">Please enter your name</label>
+  <input type="text" id="visitor">
+  <button class="btn" id="enter">Enter</button>
+</div>
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="index.html">Alia Aqilah.</a>
+     <nav aria-label="Main navigation">
+      <a class="" href="index.html">Home</a>
+      <a class="" href="about.html">About Me</a>
+      <a class="active" href="education.html">Education</a>
+      <a class="" href="gallery.html">Gallery</a>
+      <a class="" href="contact.html">My Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="hero">
+  <div class="hero-copy">
+    <h3 id="greet"></h3>
+    <span class="eyebrow">Personal Profile · Information Management</span>
+    <h1>Hello, I'm<br><span style="color:var(--maroon)">Nurul Alia Aqilah.</span></h1>
+    <p>I'm a Diploma in Information Management student from Kota Bharu, Kelantan. I enjoy creative design, digital content and exploring how technology can make information more useful and accessible.</p>
+    <div class="button-row">
+      <a class="btn" href="about.html">Discover More</a>
+      <a class="btn secondary" href="gallery.html">View My Gallery</a>
+    </div>
+    <div class="social-links">
+      <a href="https://www.instagram.com/aliaqilahh._/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@aliaqilahh" target="_blank" rel="noopener">TikTok</a>
+    </div>
+  </div>
+  <div class="hero-image"><img src="images/alia.png" alt="Nurul Alia Aqilah profile photo"></div>
+</section>
+<section class="section">
+  <div class="section-heading"><span class="eyebrow">A little introduction</span><h2>Get to know me</h2>
+  <p>This website is a collection of my background, education, experiences, interests and meaningful memories.</p></div>
+  <div class="grid">
+    <article class="card"><span class="tag">01 · About</span><h3>Who I Am</h3><p>My personality, interests and the things that inspire me.</p><a href="about.html">Read more →</a></article>
+    <article class="card"><span class="tag">02 · Education</span><h3>My Journey</h3><p>A look at my education journey, from school to university.</p><a href="education.html">Read more →</a></article>
+    <article class="card"><span class="tag">03 · Experience</span><h3>What I've Learned</h3><p>My work experience, internship and developing skills.</p><a href="experience.html">Read more →</a></article>
+  </div>
+</section>
+
+</main>
+<footer><p>© 2026 Nurul Alia Aqilah Yusoff · Personal Website</p></footer>
+<script>
+  var gate = document.getElementById("gate");
+  var box = document.getElementById("visitor");
+  function openSite(name) {
+    document.getElementById("greet").textContent = "Hello, " + name + "!";
+    gate.style.display = "none";
+  }
+  function enterSite() {
+    var name = box.value.trim();
+    if (name === "") { box.placeholder = "Name is required"; box.focus(); return; }
+    try { sessionStorage.setItem("visitor", name); } catch (e) {}
+    openSite(name);
+  }
+  document.getElementById("enter").onclick = enterSite;
+  box.onkeydown = function (e) { if (e.key === "Enter") enterSite(); };
+  try {
+    var saved = sessionStorage.getItem("visitor");
+    if (saved) openSite(saved);
+  } catch (e) {}
+</script>
+</body>
+</html>
